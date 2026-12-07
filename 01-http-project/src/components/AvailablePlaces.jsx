@@ -12,13 +12,19 @@ export default function AvailablePlaces({ onSelectPlace }) {
   // wants URL of the server
 
   useEffect(() => {
-    fetch('http://localhost:3000/places')
-      .then((response) => {
-        return response.json()
-      })
-      .then((resData) => {
-        setAvailablePlaces(resData.places);
-      });
+    async function fetchPlaces() {
+      const response = await fetch('http://localhost:3000/places');
+      const resData = await response.json();
+      setAvailablePlaces(resData.places);
+    }
+    fetchPlaces();
+    // fetch('http://localhost:3000/places')
+    // .then((response) => {
+    //   return response.json()
+    // })
+    // .then((resData) => {
+    //   setAvailablePlaces(resData.places);
+    // });
   }, []);
 
   return (

@@ -5,7 +5,7 @@ import express from 'express';
 
 const app = express();
 
-app.use(express.static('images'));
+app.use(express.static('images')); // makes images available for fetching
 app.use(bodyParser.json());
 
 // CORS
