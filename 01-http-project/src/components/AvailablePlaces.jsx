@@ -13,10 +13,21 @@ export default function AvailablePlaces({ onSelectPlace }) {
   // wants URL of the server
 
   useEffect(() => {
-    setIsFetching(true);
     async function fetchPlaces() {
-      const response = await fetch('http://localhost:3000/places');
-      const resData = await response.json();
+      setIsFetching(true);
+
+      try {
+        const response = await fetch('http://localhost:3000/places');
+        const resData = await response.json();
+
+        if (!response.ok) { // 200, 300 status code if ok, 400 500 if not
+          throw new Error("Failed to fetch places");
+        }
+
+      } catch (error) {
+        // ...
+      }
+
       setAvailablePlaces(resData.places);
       setIsFetching(false);
     }
