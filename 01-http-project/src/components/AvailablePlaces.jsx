@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 
 import Places from './Places.jsx';
+import Error from './Error.jsx';
 
 // synchronous access
 // const places = localStorage.getItem('places');
@@ -8,6 +9,7 @@ import Places from './Places.jsx';
 export default function AvailablePlaces({ onSelectPlace }) {
   const [isFetching, setIsFetching] = useState(false);
   const [availablePlaces, setAvailablePlaces] = useState([]);
+  const [error, setError] = useState();
 
   // provided by browser for http requests
   // wants URL of the server
@@ -23,12 +25,14 @@ export default function AvailablePlaces({ onSelectPlace }) {
         if (!response.ok) { // 200, 300 status code if ok, 400 500 if not
           throw new Error("Failed to fetch places");
         }
-
+        setAvailablePlaces(resData.places);
       } catch (error) {
-        // ...
+        setError({
+          message:
+            error.message || "Could not fetch places, please try again."
+        });
       }
 
-      setAvailablePlaces(resData.places);
       setIsFetching(false);
     }
     fetchPlaces();
@@ -40,6 +44,10 @@ export default function AvailablePlaces({ onSelectPlace }) {
     //   setAvailablePlaces(resData.places);
     // });
   }, []);
+
+  if (error) {
+    return <Error title="An error occurred!" message={error.message} />
+  }
 
   return (
     <Places
