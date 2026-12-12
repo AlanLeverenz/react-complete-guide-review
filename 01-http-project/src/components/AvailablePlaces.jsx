@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react';
 
 import Places from './Places.jsx';
 import ErrorPage from './Error.jsx';
-
+import { sortPlacesByDistance } from '../loc.js';
 // synchronous access
 // const places = localStorage.getItem('places');
 
@@ -25,15 +25,26 @@ export default function AvailablePlaces({ onSelectPlace }) {
         if (!response.ok) { // 200, 300 status code if ok, 400 500 if not
           throw new Error("Failed to fetch places");
         }
-        setAvailablePlaces(resData.places);
+
+        // uses loc.js file to calculate distances on the planet
+        // navigator geolocation does not support async await
+        navigator.geolocation.getCurrentPosition((position) => {
+          const sortedPlaces = sortPlacesByDistance(
+            resData.places,
+            position.coords.latitude,
+            position.coords.longitude
+          );
+          setAvailablePlaces(sortedPlaces);
+          setIsFetching(false);
+        });
+
       } catch (error) {
         setError({
           message:
             error.message || "Could not fetch places, please try again."
         });
+        setIsFetching(false);
       }
-
-      setIsFetching(false);
     }
     fetchPlaces();
     // fetch('http://localhost:3000/places')
