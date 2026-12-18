@@ -10,10 +10,12 @@ export async function fetchAvailablePlaces() {
 
 }
 
+// need to insert a key for the body content 
+// (need a wrapping object around the array)
 export async function updateUserPlaces(places) {
   const response = await fetch('http://localhost:3000/user-places', {
     method: 'PUT',
-    body: JSON.stringify(places),
+    body: JSON.stringify({ places }),
     headers: {
       'Content-Type': 'application/json'
     }
