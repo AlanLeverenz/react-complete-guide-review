@@ -23,7 +23,7 @@ function App() {
     setModalIsOpen(false);
   }
 
-  function handleSelectPlace(selectedPlace) {
+  async function handleSelectPlace(selectedPlace) {
     setUserPlaces((prevPickedPlaces) => {
       if (!prevPickedPlaces) {
         prevPickedPlaces = [];
@@ -34,8 +34,13 @@ function App() {
       return [selectedPlace, ...prevPickedPlaces];
     });
 
-    // will add selected place once it has been returned (above)
-    updateUserPlaces([selectedPlace, ...userPlaces])
+    try {
+
+      // will add selected place once it has been returned (above)
+      await updateUserPlaces([selectedPlace, ...userPlaces]);
+    } catch (error) {
+      // ...
+    }
   }
 
   const handleRemovePlace = useCallback(async function handleRemovePlace() {
