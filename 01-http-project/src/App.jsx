@@ -6,11 +6,13 @@ import DeleteConfirmation from './components/DeleteConfirmation.jsx';
 import logoImg from './assets/logo.png';
 import AvailablePlaces from './components/AvailablePlaces.jsx';
 import { updateUserPlaces } from './http.js';
+import Error from './components/Error.jsx';
 
 function App() {
   const selectedPlace = useRef();
 
   const [userPlaces, setUserPlaces] = useState([]);
+  const [errorUpdatingPlaces, setErrorUpdatingPlaces] = useState([]);
 
   const [modalIsOpen, setModalIsOpen] = useState(false);
 
@@ -25,6 +27,8 @@ function App() {
 
   // optimistic updating ( update locally )
   async function handleSelectPlace(selectedPlace) {
+    // alternative method 
+    // await updateUserPlaces([selectedPlace, ...userPlaces]); 
     setUserPlaces((prevPickedPlaces) => {
       if (!prevPickedPlaces) {
         prevPickedPlaces = [];
@@ -42,6 +46,7 @@ function App() {
       await updateUserPlaces([selectedPlace, ...userPlaces]);
     } catch (error) {
       setUserPlaces(userPlaces); // set to previous state if an error
+      setErrorUpdatingPlaces({ message: error.message || 'Failed to update places!' });
     }
   }
 
@@ -55,6 +60,14 @@ function App() {
 
   return (
     <>
+
+      <Modal open={errorUpdatingPlaces}>
+        <Error
+          title="An error occurred!"
+          message={errorUpdatingPlaces.message}
+        />
+      </Modal>
+
       <Modal open={modalIsOpen} onClose={handleStopRemovePlace}>
         <DeleteConfirmation
           onCancel={handleStopRemovePlace}
