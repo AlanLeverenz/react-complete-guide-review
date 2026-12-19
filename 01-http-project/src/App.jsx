@@ -41,7 +41,6 @@ function App() {
     });
 
     try {
-
       // will add selected place once it has been returned (above)
       await updateUserPlaces([selectedPlace, ...userPlaces]);
     } catch (error) {
@@ -58,14 +57,20 @@ function App() {
     setModalIsOpen(false);
   }, []);
 
+  function handleError() {
+    setErrorUpdatingPlaces(null);
+  }
+
   return (
     <>
-
-      <Modal open={errorUpdatingPlaces}>
-        <Error
-          title="An error occurred!"
-          message={errorUpdatingPlaces.message}
-        />
+      <Modal open={errorUpdatingPlaces} onClose={handleError}>
+        {errorUpdatingPlaces && (
+          <Error
+            title="An error occurred!"
+            message={errorUpdatingPlaces.message}
+            onConfirm={handleError}
+          />
+        )}
       </Modal>
 
       <Modal open={modalIsOpen} onClose={handleStopRemovePlace}>
