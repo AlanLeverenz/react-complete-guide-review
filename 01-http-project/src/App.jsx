@@ -23,11 +23,13 @@ function App() {
     setModalIsOpen(false);
   }
 
+  // optimistic updating ( update locally )
   async function handleSelectPlace(selectedPlace) {
     setUserPlaces((prevPickedPlaces) => {
       if (!prevPickedPlaces) {
         prevPickedPlaces = [];
       }
+      // if picked one already picked...
       if (prevPickedPlaces.some((place) => place.id === selectedPlace.id)) {
         return prevPickedPlaces;
       }
@@ -39,7 +41,7 @@ function App() {
       // will add selected place once it has been returned (above)
       await updateUserPlaces([selectedPlace, ...userPlaces]);
     } catch (error) {
-      // ...
+      setUserPlaces(userPlaces); // set to previous state if an error
     }
   }
 
