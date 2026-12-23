@@ -10,6 +10,18 @@ export async function fetchAvailablePlaces() {
 
 }
 
+export async function fetchUserPlaces() {
+  const response = await fetch('http://localhost:3000/user-places');
+  const resData = await response.json();
+
+  if (!response.ok) { // 200, 300 status code if ok, 400 500 if not
+    throw new Error("Failed to fetch user places");
+  }
+
+  return resData.places;
+
+}
+
 // need to insert a key for the body content 
 // (need a wrapping object around the array)
 export async function updateUserPlaces(places) {
