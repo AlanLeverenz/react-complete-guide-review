@@ -124,7 +124,8 @@ function App() {
         </p>
       </header>
       <main>
-        <Places
+        {error && <Error title="An error occurred!" message={error.message} />}
+        {!error && (<Places
           title="I'd like to visit ..."
           fallbackText="Select the places you would like to visit below."
           isLoading={isFetching}
@@ -132,6 +133,7 @@ function App() {
           places={userPlaces}
           onSelectPlace={handleStartRemovePlace}
         />
+        )}
 
         <AvailablePlaces onSelectPlace={handleSelectPlace} />
       </main>
